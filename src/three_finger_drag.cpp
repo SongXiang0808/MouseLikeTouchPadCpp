@@ -1,3 +1,24 @@
+/**
+ * @file three_finger_drag.cpp
+ * @brief 三指拖拽功能实现，核心状态机逻辑
+ * @author MouseLikeTouchPad Project
+ *
+ * 本文件实现了三指拖拽功能的核心逻辑：
+ * - 监听触摸点数据流
+ * - 识别三指拖拽手势（3个手指同时移动）
+ * - 控制鼠标按下/释放状态
+ * - 移动鼠标光标跟随手指移动
+ * - 实现延迟释放机制（手指抬起后短暂保持拖拽状态）
+ *
+ * 状态机说明：
+ * - 非拖拽状态：等待满足开始条件
+ *   - 条件：3个手指触摸，ID连续，3个手指都在移动
+ * - 拖拽状态：移动光标，维持鼠标按下状态
+ *   - 持续条件：至少2个手指移动，原始手指数为3
+ *   - 退出条件：移动手指数<2 或 原始手指数变化
+ * - 定时器延迟释放：手指全部抬起后，定时器延迟释放鼠标
+ */
+
 #include "three_finger_drag.h"
 #include "distance_manager.h"
 #include "finger_counter.h"
@@ -7,9 +28,15 @@
 #include <windows.h>
 #include <sstream>
 
-// Global pointer for timer callback
+// 全局指针，用于定时器回调访问ThreeFingerDrag实例
 static ThreeFingerDrag* g_threeFingerDragInstance = nullptr;
 
+/**
+ * @brief 构造函数，初始化三指拖拽模块
+ *
+ * 创建距离管理器和手指计数器
+ * 设置全局实例指针供定时器回调使用
+ */
 ThreeFingerDrag::ThreeFingerDrag()
     : m_distanceManager(std::make_unique<DistanceManager>())
     , m_fingerCounter(std::make_unique<FingerCounter>())
@@ -22,6 +49,11 @@ ThreeFingerDrag::ThreeFingerDrag()
     g_threeFingerDragInstance = this;
 }
 
+/**
+ * @brief 析构函数，清理资源
+ *
+ * 停止拖拽定时器，清空全局实例指针
+ */
 ThreeFingerDrag::~ThreeFingerDrag() {
     if (m_dragEndTimer) {
         KillTimer(nullptr, reinterpret_cast<UINT_PTR>(m_dragEndTimer));
