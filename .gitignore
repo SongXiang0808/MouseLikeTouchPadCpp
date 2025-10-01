@@ -1,0 +1,88 @@
+# Build directories
+/build/
+/bin/
+/obj/
+/out/
+
+# Executable files
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Object files
+*.o
+*.obj
+*.a
+*.lib
+
+# Debug files
+*.pdb
+*.ilk
+*.map
+*.exp
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# IDE specific files
+# Visual Studio
+.vs/
+*.vcxproj.user
+*.vcxproj.filters
+*.sln.docstates
+*.suo
+*.user
+*.userosscache
+*.sln.docstates.tmp
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# CLion
+.idea/
+cmake-build-*/
+
+# Code::Blocks
+*.cbp
+*.depend
+*.layout
+
+# DevC++
+*.dev
+
+# Compiler-specific
+*.gch
+*.pch
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+
+# MinGW
+*.def
+
+# System files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and crash dumps
+*.dmp
+crashdumps/
+
+# Configuration files (if sensitive)
+# config/secrets.ini
+
+# Test files
+test_results/
+coverage/
